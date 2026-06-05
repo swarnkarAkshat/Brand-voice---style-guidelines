@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Toaster, toast } from 'react-hot-toast';
 import { BrandForm } from './components/BrandForm';
 import { GuidelineOutput } from './components/GuidelineOutput';

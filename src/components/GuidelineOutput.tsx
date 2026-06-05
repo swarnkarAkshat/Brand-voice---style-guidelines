@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import type { BrandGuidelinesResponse } from '../types';
 import { Copy, Check, Info } from 'lucide-react';
 import { Button } from './ui/Button';
@@ -9,7 +9,7 @@ interface GuidelineOutputProps {
 }
 
 export function GuidelineOutput({ data, isLoading }: GuidelineOutputProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
     if (!data) return;
