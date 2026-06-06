@@ -43,15 +43,15 @@ const COMMUNICATION_TONES = [
 
 export function BrandForm({ onSubmit, isLoading }: BrandFormProps) {
   const [formData, setFormData] = useState<BrandGuidelinesRequest>({
-    company_name: 'ESSNPS',
-    industry: 'Heavy Industries',
-    target_audience: 'Global manufacturing companies, EPC contractors, and OEMs looking for reliable sourcing and detail engineering services.',
-    brand_personality: ['Professional', 'Reliable', 'Technical'],
-    communication_tone: 'Consultative',
-    core_values: 'Quality Assurance, Reliability, Innovation, and Client Success.',
-    preferred_keywords: 'Global Sourcing, Detail Engineering, Procurement, Supply Chain, Quality Control',
-    avoid_words: 'Cheap, Budget, Quick-fix, Unreliable',
-    brand_description: 'ESSNPS is a trusted engineering and procurement services partner offering comprehensive solutions from global sourcing to detail engineering across B2B sectors.',
+    company_name: '',
+    industry: '',
+    target_audience: '',
+    brand_personality: [],
+    communication_tone: '',
+    core_values: '',
+    preferred_keywords: '',
+    avoid_words: '',
+    brand_description: '',
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof BrandGuidelinesRequest, string>>>({});
