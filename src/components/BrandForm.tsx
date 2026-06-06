@@ -22,6 +22,17 @@ const PERSONALITY_TRAITS = [
   'Trustworthy',
 ];
 
+const INDUSTRIES = [
+  'Heavy Industries',
+  'Discrete Manufacturing',
+  'Oil & Gas',
+  'Melting, Heating & Welding Industry',
+  'Pipe Manufacturing, Cutting/Shearing',
+  'Material Handling',
+  'Food & Pharma',
+  'Special Purpose Machinery',
+];
+
 const COMMUNICATION_TONES = [
   'Formal',
   'Professional',
@@ -32,15 +43,15 @@ const COMMUNICATION_TONES = [
 
 export function BrandForm({ onSubmit, isLoading }: BrandFormProps) {
   const [formData, setFormData] = useState<BrandGuidelinesRequest>({
-    company_name: '',
-    industry: '',
-    target_audience: '',
-    brand_personality: [],
-    communication_tone: '',
-    core_values: '',
-    preferred_keywords: '',
-    avoid_words: '',
-    brand_description: '',
+    company_name: 'ESSNPS',
+    industry: 'Heavy Industries',
+    target_audience: 'Global manufacturing companies, EPC contractors, and OEMs looking for reliable sourcing and detail engineering services.',
+    brand_personality: ['Professional', 'Reliable', 'Technical'],
+    communication_tone: 'Consultative',
+    core_values: 'Quality Assurance, Reliability, Innovation, and Client Success.',
+    preferred_keywords: 'Global Sourcing, Detail Engineering, Procurement, Supply Chain, Quality Control',
+    avoid_words: 'Cheap, Budget, Quick-fix, Unreliable',
+    brand_description: 'ESSNPS is a trusted engineering and procurement services partner offering comprehensive solutions from global sourcing to detail engineering across B2B sectors.',
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof BrandGuidelinesRequest, string>>>({});
@@ -114,14 +125,21 @@ export function BrandForm({ onSubmit, isLoading }: BrandFormProps) {
 
           <div className="space-y-2">
             <Label htmlFor="industry">Industry <span className="text-red-500">*</span></Label>
-            <Input
+            <select
               id="industry"
               name="industry"
               value={formData.industry}
               onChange={handleChange}
-              placeholder="e.g. B2B SaaS"
-              className={errors.industry ? 'border-red-500' : ''}
-            />
+              className={cn(
+                "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                errors.industry ? "border-red-500" : ""
+              )}
+            >
+              <option value="" disabled>Select an industry</option>
+              {INDUSTRIES.map(industry => (
+                <option key={industry} value={industry}>{industry}</option>
+              ))}
+            </select>
             {errors.industry && <p className="text-xs text-red-500">{errors.industry}</p>}
           </div>
         </div>

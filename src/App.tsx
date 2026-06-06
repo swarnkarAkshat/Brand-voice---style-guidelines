@@ -8,7 +8,7 @@ import { Button } from './components/ui/Button';
 
 // Ensure this URL is updated to your actual n8n Webhook URL
 
-const WEBHOOK_URL = "https://n8n.ianman.com/webhook/brand-guidelines";
+const WEBHOOK_URL = "https://n8n.ianman.com/webhook-test/brand-guidelines";
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
